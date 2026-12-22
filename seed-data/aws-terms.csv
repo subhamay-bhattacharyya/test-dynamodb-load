@@ -1,0 +1,101 @@
+term,definition
+AWS KMS,AWS Key Management Service (KMS) allows you to create and control the encryption keys used to encrypt your data.
+AWS Cognito,"Amazon Cognito provides user sign-up, sign-in, and access control to help secure mobile and web apps."
+AWS S3 Transfer Acceleration,S3 Transfer Acceleration speeds up uploads to Amazon S3 by routing them through Amazon CloudFront's globally distributed edge locations.
+AWS SNS Mobile Push,AWS SNS Mobile Push allows you to send push notifications to mobile devices via SNS from both iOS and Android platforms.
+AWS Elasticache,"Amazon ElastiCache is a fully managed, in-memory data store that helps improve application performance by caching frequently accessed data."
+Amazon Redshift,Amazon Redshift is a fully managed data warehouse service that allows fast querying and analytics on large datasets.
+AWS Secrets Manager,"AWS Secrets Manager helps protect access to your applications, services, and IT resources by managing secrets like API keys and database credentials."
+AWS CloudHSM,AWS CloudHSM provides hardware-based key storage for cryptographic operations to meet compliance requirements for sensitive data.
+AWS Elastic Load Balancer (ELB),Elastic Load Balancer automatically distributes incoming application traffic across multiple targets such as EC2 instances.
+AWS X-Ray,AWS X-Ray helps with debugging and analyzing microservices-based applications by providing end-to-end request tracing.
+AWS Cloud9,"AWS Cloud9 is a cloud-based integrated development environment (IDE) that enables you to write, run, and debug code directly in the browser."
+AWS Systems Manager,"AWS Systems Manager provides operational insights, automates common maintenance tasks, and ensures secure management of your AWS resources."
+AWS CloudFormation StackSets,"AWS CloudFormation StackSets enables you to create, update, or delete AWS resources across multiple accounts and regions."
+AWS Elastic MapReduce (EMR),AWS Elastic MapReduce (EMR) is a cloud-native big data platform for processing vast amounts of data using open-source tools like Hadoop and Spark.
+AWS DataSync,AWS DataSync is a data transfer service that simplifies and accelerates moving data between on-premises storage and AWS services.
+Amazon WorkSpaces,Amazon WorkSpaces is a managed desktop-as-a-service (DaaS) solution that provides secure cloud desktops to users.
+Amazon WorkDocs,"Amazon WorkDocs is a fully managed, secure content creation, storage, and collaboration service with file synchronization and sharing."
+AWS AppSync,AWS AppSync is a managed service that simplifies the development of GraphQL APIs by handling real-time updates and data synchronization.
+AWS EventBridge,Amazon EventBridge is a serverless event bus that makes it easy to connect applications using data from various sources.
+AWS CodeCommit,AWS CodeCommit is a fully managed source control service that hosts private Git repositories for version-controlled code.
+AWS CodeBuild,"AWS CodeBuild is a fully managed build service that compiles source code, runs tests, and produces artifacts ready for deployment."
+AWS CodeStar,AWS CodeStar is a unified user interface for managing the development process of software applications from start to finish.
+AWS X-Ray Tracing,"AWS X-Ray provides end-to-end tracing of requests made to your AWS services, enabling you to analyze and debug performance bottlenecks."
+AWS Batch Computing,AWS Batch enables you to efficiently run hundreds to thousands of batch computing jobs on AWS resources.
+AWS RDS Multi-AZ Deployments,Amazon RDS Multi-AZ deployments provide high availability for database instances by automatically replicating data across multiple availability zones.
+Amazon Aurora,Amazon Aurora is a MySQL and PostgreSQL-compatible relational database that combines the performance and availability of high-end commercial databases with the simplicity and cost-effectiveness of open-source databases.
+AWS Global Accelerator,AWS Global Accelerator improves the availability and performance of your applications by directing traffic to the optimal endpoint via AWS global network.
+AWS Shield,AWS Shield is a managed DDoS protection service that safeguards applications running on AWS from network and transport layer attacks.
+AWS Web Application Firewall (WAF),AWS WAF helps protect web applications from common web exploits by allowing you to monitor and block malicious HTTP requests.
+Amazon Elastic Kubernetes Service (EKS),Amazon EKS is a managed Kubernetes service that simplifies the deployment and management of Kubernetes on AWS.
+AWS IoT Core,AWS IoT Core is a managed cloud platform that lets connected devices interact with cloud applications and other devices securely.
+Amazon Route 53,Amazon Route 53 is a scalable DNS web service designed to provide reliable and cost-effective routing for web applications.
+AWS Step Functions,AWS Step Functions lets you coordinate multiple AWS services into serverless workflows to build and scale applications quickly.
+Amazon Simple Email Service (SES),Amazon SES is a cloud-based email sending service that supports transactional and marketing emails.
+AWS Trusted Advisor,"AWS Trusted Advisor provides real-time recommendations to optimize your AWS infrastructure in terms of cost, security, performance, and fault tolerance."
+Amazon Rekognition,Amazon Rekognition is a machine learning service that allows you to add image and video analysis to your applications.
+AWS Glue,AWS Glue is a fully managed ETL service that makes it easy to prepare and load data for analytics.
+Amazon Athena,Amazon Athena is an interactive query service that makes it easy to analyze data in Amazon S3 using standard SQL.
+AWS CloudTrail,"AWS CloudTrail enables governance, compliance, and operational auditing of your AWS account by recording account activity and API calls."
+Amazon S3 Glacier,Amazon S3 Glacier is a low-cost storage service for archiving and long-term data backup.
+AWS Outposts,AWS Outposts brings AWS infrastructure and services to your on-premises data centers for a consistent hybrid cloud experience.
+Amazon Lex,Amazon Lex is a service for building conversational interfaces into applications using voice and text.
+Amazon Polly,"Amazon Polly turns text into lifelike speech, enabling applications to talk and build new categories of speech-enabled products."
+AWS Lambda Edge,AWS Lambda@Edge lets you run Lambda functions to customize content delivery from Amazon CloudFront.
+AWS Snowball,AWS Snowball is a data migration and edge computing device for securely transferring large amounts of data into and out of AWS.
+AWS OpsWorks,AWS OpsWorks is a configuration management service that provides managed instances of Chef and Puppet for automating server configurations.
+AWS Direct Connect,AWS Direct Connect enables a dedicated network connection from your on-premises data center to AWS.
+AWS Elastic Beanstalk,AWS Elastic Beanstalk is a platform-as-a-service (PaaS) offering that makes it easy to deploy and scale web applications.
+Amazon QuickSight,Amazon QuickSight is a business intelligence service that makes it easy to build visualizations and perform ad hoc analysis.
+AWS Ground Station,AWS Ground Station enables satellite operators to communicate with their satellites and process data using AWS infrastructure.
+Virtualization,"Virtualization is the creation of a virtual version of a resource, such as a server, storage device, or network."
+Cloud Computing,"Cloud computing is the delivery of computing services over the internet, including storage, databases, servers, networking, and more."
+SaaS,Software as a Service (SaaS) is a cloud computing model where software applications are delivered over the internet on a subscription basis.
+IaaS,"Infrastructure as a Service (IaaS) provides virtualized computing resources over the internet, such as servers and storage."
+PaaS,"Platform as a Service (PaaS) offers a platform for developers to build, deploy, and manage applications without managing the underlying infrastructure."
+Edge Computing,"Edge computing brings data storage and computation closer to the data source, reducing latency and improving performance."
+Public Cloud,A public cloud is a cloud computing model where services are offered to multiple customers over the internet by a third-party provider.
+Private Cloud,"A private cloud is a cloud environment dedicated to a single organization, offering greater control and customization options."
+Hybrid Cloud,"A hybrid cloud combines public and private clouds, enabling data and applications to be shared between them."
+Serverless Computing,Serverless computing allows developers to build and run applications without managing the underlying server infrastructure.
+Cloud Security,"Cloud security involves policies, controls, and technologies that protect cloud data and applications from threats."
+Multi-cloud,Multi-cloud refers to the use of multiple cloud services from different providers to achieve better flexibility and redundancy.
+Cloud Native,"Cloud native refers to designing applications to fully utilize cloud computing capabilities, such as scalability and resilience."
+Containers,"Containers are lightweight, portable units of software that package code and its dependencies for consistent operation across environments."
+Data Center,"A data center is a facility used to house computing resources, including servers, storage, and networking equipment."
+Cloud Backup,Cloud backup is the process of copying data to a cloud storage service to protect against data loss.
+Load Balancing,Load balancing distributes incoming network traffic across multiple servers to ensure optimal performance and reliability.
+Disaster Recovery,Disaster recovery involves strategies and technologies to restore IT infrastructure and operations after a catastrophic event.
+Elasticity,Elasticity in cloud computing refers to the ability to scale resources up or down dynamically based on demand.
+Big Data,Big data refers to extremely large datasets that can be analyzed computationally to uncover patterns and trends.
+Cloud Migration,"Cloud migration is the process of moving data, applications, and workloads to a cloud environment."
+Data Sovereignty,Data sovereignty refers to the concept that data is subject to the laws of the country where it is stored.
+Virtual Machine (VM),"A virtual machine is a software-based simulation of a physical computer, running its own operating system and applications."
+Latency,Latency in cloud computing refers to the delay between a user's request and the cloud service's response.
+Bandwidth,Bandwidth is the maximum amount of data that can be transmitted over a network in a given amount of time.
+Amazon EC2,"Amazon Elastic Compute Cloud (EC2) is a web service that provides resizable compute capacity in the cloud, allowing users to run applications on virtual machines."
+AWS CloudWatch,Amazon CloudWatch is a monitoring and observability service that provides data and actionable insights to monitor cloud resources and applications.
+Amazon CloudFront,"Amazon CloudFront is a content delivery network (CDN) service that delivers data, videos, applications, and APIs securely and with low latency."
+AWS IAM,AWS Identity and Access Management (IAM) allows you to manage access to AWS services and resources securely by creating and controlling AWS users and groups.
+AWS RDS,"Amazon RDS is a managed relational database service that simplifies the process of setting up, operating, and scaling a relational database in the cloud."
+AWS VPC,"Amazon Virtual Private Cloud (VPC) enables you to launch AWS resources into a virtual network that you define, isolated from other virtual networks in AWS."
+Amazon Route 53,Amazon Route 53 is a scalable Domain Name System (DNS) web service designed to route end-user requests to endpoints in a globally distributed manner.
+AWS Elastic Beanstalk,AWS Elastic Beanstalk is a Platform-as-a-Service (PaaS) offering that makes it easy to deploy and manage applications in the cloud without managing infrastructure.
+Amazon DynamoDB,Amazon DynamoDB is a fully managed NoSQL database service that provides fast and predictable performance with seamless scalability.
+AWS S3,"Amazon S3 is a scalable object storage service that allows you to store and retrieve any amount of data, at any time, from anywhere on the web."
+AWS Lambda,"AWS Lambda is a serverless compute service that automatically runs your code in response to events, and automatically manages the compute resources for you."
+AWS EKS,Amazon Elastic Kubernetes Service (EKS) is a managed service that makes it easy to run Kubernetes on AWS without needing to install and operate your own Kubernetes control plane.
+AWS CodePipeline,"AWS CodePipeline is a fully managed continuous integration and continuous delivery (CI/CD) service for automating the build, test, and deploy phases of your release pipeline."
+AWS Step Functions,"AWS Step Functions is a serverless orchestration service that lets you coordinate multiple AWS services into serverless workflows, making it easy to build and update applications."
+AWS CloudFormation,AWS CloudFormation is a service that helps you model and set up your Amazon Web Services resources so that they can be provisioned and managed in an automated and predictable manner.
+AWS Fargate,"Amazon Fargate is a serverless compute engine for containers that works with Amazon ECS and EKS, letting you run containers without managing servers."
+Cloud Service Consumption,"Cloud service consumption refers to how customers use and pay for cloud services, typically on a pay-as-you-go or subscription basis."
+Cloud SLA (Service Level Agreement),"A Cloud Service Level Agreement (SLA) outlines the expected performance and availability levels for a cloud service, often including penalties for unmet targets."
+Cloud Integration,"Cloud integration involves connecting cloud-based services with existing on-premises infrastructure, data systems, or other cloud applications to enable seamless data flow."
+Cloud-Based Monitoring,"Cloud-based monitoring refers to tools and services that track the performance, availability, and health of cloud-based applications and infrastructure."
+Cloud Federation,"Cloud federation enables multiple cloud platforms to work together, allowing applications and resources to be shared seamlessly between different providers or environments."
+Cloud Networking,"Cloud networking involves creating and managing network infrastructure in the cloud, including virtual private clouds (VPCs), IP addressing, and connectivity between cloud resources."
+Cloud Resource Management,"Cloud resource management involves organizing, allocating, and optimizing the use of cloud resources to ensure efficiency and cost-effectiveness."
+Cloud Security Posture Management (CSPM),Cloud Security Posture Management (CSPM) refers to tools and processes used to assess and improve the security of cloud environments by ensuring configurations and policies are compliant with industry standards.
+Cloud DevOps,Cloud DevOps refers to the combination of cloud computing and DevOps practices to automate the software development lifecycle and improve collaboration between development and operations teams.

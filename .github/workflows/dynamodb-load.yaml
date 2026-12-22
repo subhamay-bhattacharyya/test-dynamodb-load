@@ -15,7 +15,7 @@ on:
       table_base_name:
         description: "Table base name (account ID, environment and region are appended)"
         required: true
-        default: "cloud-definition"
+        default: "cloud-definitions"
       environment:
         description: "The environment to deploy into"
         required: true
@@ -101,6 +101,13 @@ jobs:
           TABLE_NAME="${PROJECT_NAME}-${TABLE_BASE_NAME}-${ACCOUNT_ID}-${ENVIRONMENT}-${AWS_REGION}"
           echo "table_name=${TABLE_NAME}" >> "$GITHUB_OUTPUT"
           echo "Target table: ${TABLE_NAME}"
+          {
+            echo "## DynamoDB table"
+            echo ""
+            echo "| Name | Value |"
+            echo "| --- | --- |"
+            echo "| table-name | \`${TABLE_NAME}\` |"
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Run CSV to DynamoDB loader
         env:

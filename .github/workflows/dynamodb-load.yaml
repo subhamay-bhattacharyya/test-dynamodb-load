@@ -36,11 +36,33 @@ jobs:
     environment: ${{ inputs.environment }}
     outputs:
       python_version: ${{ steps.read.outputs.python_version }}
+      role_to_assume: ${{ steps.role.outputs.role_to_assume }}
+      role_session_name: ${{ steps.role.outputs.role_session_name }}
     steps:
       - name: Read variables from environment
         id: read
         run: |
           echo "python_version=${{ vars.PYTHON_VERSION }}" >> "$GITHUB_OUTPUT"
+
+      - name: Generate role details
+        id: role
+        env:
+          AWS_ACCOUNT_ID: ${{ vars.AWS_ACCOUNT_ID }}
+          AWS_OIDC_ROLE_NAME: ${{ vars.AWS_OIDC_ROLE_NAME }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          ROLE_TO_ASSUME="arn:aws:iam::${AWS_ACCOUNT_ID}:role/${AWS_OIDC_ROLE_NAME}"
+          ROLE_SESSION_NAME="gha-load-dynamodb-${RUN_ID}"
+          echo "role_to_assume=${ROLE_TO_ASSUME}" >> "$GITHUB_OUTPUT"
+          echo "role_session_name=${ROLE_SESSION_NAME}" >> "$GITHUB_OUTPUT"
+          {
+            echo "## AWS role details"
+            echo ""
+            echo "| Name | Value |"
+            echo "| --- | --- |"
+            echo "| role-to-assume | \`${ROLE_TO_ASSUME}\` |"
+            echo "| role-session-name | \`${ROLE_SESSION_NAME}\` |"
+          } >> "$GITHUB_STEP_SUMMARY"
 
   load:
     name: Batch-write CSV to DynamoDB
@@ -51,8 +73,8 @@ jobs:
       - name: Configure AWS credentials via OIDC
         uses: aws-actions/configure-aws-credentials@v6
         with:
-          role-to-assume: arn:aws:iam::${{ vars.AWS_ACCOUNT_ID }}:role/${{ vars.AWS_OIDC_ROLE_NAME }}
-          role-session-name: gha-load-dynamodb-${{ github.run_id }}
+          role-to-assume: ${{ needs.config.outputs.role_to_assume }}
+          role-session-name: ${{ needs.config.outputs.role_session_name }}
           aws-region: ${{ inputs.aws_region }}
 
       - name: Check out repository

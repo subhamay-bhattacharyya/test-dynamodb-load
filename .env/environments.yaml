@@ -1,0 +1,5 @@
+environments:
+  ci: AWS-SCS-C03-SANDBOX
+  devl: AWS-SCS-C03-SANDBOX
+regions:
+  - us-east-1

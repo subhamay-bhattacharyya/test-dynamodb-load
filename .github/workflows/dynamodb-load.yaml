@@ -15,11 +15,11 @@ on:
       table_base_name:
         description: "Table base name (account ID, environment and region are appended)"
         required: true
-        default: "cloud-definition"
+        default: "cloud-definitions"
       environment:
-        description: "Environment label of the table"
+        description: "The environment to deploy into"
         required: true
-        default: "devl"
+        type: environment
       aws_region:
         description: "AWS region of the table"
         required: true
@@ -30,10 +30,23 @@ permissions:
   contents: read     # required to check out the repository
 
 jobs:
+  config:
+    name: Read environment variables
+    runs-on: ubuntu-26.04
+    environment: ${{ inputs.environment }}
+    outputs:
+      python_version: ${{ steps.read.outputs.python_version }}
+    steps:
+      - name: Read variables from environment
+        id: read
+        run: |
+          echo "python_version=${{ vars.PYTHON_VERSION }}" >> "$GITHUB_OUTPUT"
+
   load:
     name: Batch-write CSV to DynamoDB
+    needs: config
     runs-on: ubuntu-26.04
-    environment: production   # optional: gate with environment protection rules
+    environment: ${{ inputs.environment }}   # optional: gate with environment protection rules
     steps:
       - name: Configure AWS credentials via OIDC
         uses: aws-actions/configure-aws-credentials@v6
@@ -48,7 +61,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v7
         with:
-          python-version: ${{ vars.PYTHON_VERSION }}
+          python-version: ${{ needs.config.outputs.python_version }}
           cache: pip
 
       - name: Install dependencies

@@ -1,0 +1,88 @@
+name: Load items into DynamoDB
+description: Load items into DynamoDB table from a CSV file by {{ github.actor }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      csv_path:
+        description: "Path to the CSV file in the repo (term,definition columns)"
+        required: true
+        default: "seed-data/aws-terms.csv"
+      project_name:
+        description: "Project name prefix of the table"
+        required: true
+        default: "proj-ztc"
+      table_base_name:
+        description: "Table base name (account ID, environment and region are appended)"
+        required: true
+        default: "cloud-definitions"
+      environment:
+        description: "Environment label of the table"
+        required: true
+        default: "devl"
+      aws_region:
+        description: "AWS region of the table"
+        required: true
+        default: "us-east-1"
+
+permissions:
+  id-token: write    # required to request the GitHub OIDC token
+  contents: read     # required to check out the repository
+
+jobs:
+  load:
+    name: Batch-write CSV to DynamoDB
+    runs-on: ubuntu-26.04
+    environment: production   # optional: gate with environment protection rules
+    steps:
+      - name: Configure AWS credentials via OIDC
+        uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          role-session-name: gha-load-dynamodb-${{ github.run_id }}
+          aws-region: ${{ inputs.aws_region }}
+
+      - name: Check out repository
+        uses: actions/checkout@v7.0.1
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: ${{ vars.PYTHON_VERSION }}
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install boto3
+
+      - name: Generate DynamoDB table name
+        id: table
+        env:
+          PROJECT_NAME: ${{ inputs.project_name }}
+          TABLE_BASE_NAME: ${{ inputs.table_base_name }}
+          ENVIRONMENT: ${{ inputs.environment }}
+          AWS_REGION: ${{ inputs.aws_region }}
+        run: |
+          ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
+          TABLE_NAME="${PROJECT_NAME}-${TABLE_BASE_NAME}-${ACCOUNT_ID}-${ENVIRONMENT}-${AWS_REGION}"
+          echo "table_name=${TABLE_NAME}" >> "$GITHUB_OUTPUT"
+          echo "Target table: ${TABLE_NAME}"
+
+      - name: Run CSV to DynamoDB loader
+        env:
+          CSV_PATH: ${{ inputs.csv_path }}
+          TABLE_NAME: ${{ steps.table.outputs.table_name }}
+          AWS_REGION: ${{ inputs.aws_region }}
+        run: >
+          python3 seed-data/csv_to_dynamodb_json.py
+          "${CSV_PATH}"
+          "${TABLE_NAME}"
+          --region "${AWS_REGION}"
+          --json items.json
+
+      - name: Upload generated JSON
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dynamodb-items
+          path: items.json
+          if-no-files-found: ignore

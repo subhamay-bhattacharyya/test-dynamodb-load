@@ -15,7 +15,7 @@ on:
       table_base_name:
         description: "Table base name (account ID, environment and region are appended)"
         required: true
-        default: "cloud-definitions"
+        default: "cloud-definition"
       environment:
         description: "Environment label of the table"
         required: true

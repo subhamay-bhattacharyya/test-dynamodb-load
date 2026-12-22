@@ -15,7 +15,7 @@ on:
       table_base_name:
         description: "Table base name (account ID, environment and region are appended)"
         required: true
-        default: "cloud-definitions"
+        default: "cloud-definition"
       environment:
         description: "The environment to deploy into"
         required: true

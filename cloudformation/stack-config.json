@@ -1,5 +1,5 @@
 {
-  "stackName": "aplify-app",
+  "stackName": "amplify-app",
   "templateFile": "cloudformation/template.yaml",
   "parameterFile": "cloudformation/parameters.json"
 }

@@ -4,18 +4,10 @@ description: Build and deploy React app to Amplify file by {{ github.actor }}
 on:
   workflow_dispatch:
     inputs:
-      project_name:
-        description: "Project name prefix of the table"
-        required: true
-        default: "proj-ztc"
       environment:
         description: "The environment to deploy into"
         required: true
         type: environment
-      aws_region:
-        description: "AWS region of the table"
-        required: true
-        default: "us-east-1"
 
 permissions:
   id-token: write   # OIDC sign-in to AWS
@@ -29,7 +21,6 @@ env:
   AWS_REGION: ${{ vars.AWS_REGION }}
   BRANCH_NAME: ${{ vars.BRANCH_NAME || 'main' }}
   BUILD_DIR: ${{ vars.BUILD_DIR || 'build' }}   # relative to frontend/: 'build' for Create React App, 'dist' for Vite
-  NODE_VERSION: "20"
 
 jobs:
   config:
@@ -94,8 +85,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: ${{ env.NODE_VERSION }}
-          cache: npm
-          cache-dependency-path: front-end/package-lock.json
 
       - name: Install dependencies
         run: npm ci

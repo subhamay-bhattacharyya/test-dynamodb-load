@@ -6,6 +6,7 @@
     "start": "react-scripts start",
     "build": "react-scripts build",
     "test": "react-scripts test"
+<<<<<<< HEAD
   },
   "dependencies": {
     "axios": "^1.7.9",
@@ -16,6 +17,8 @@
   "devDependencies": {
     "@testing-library/jest-dom": "^6.6.3",
     "@testing-library/react": "^16.1.0"
+=======
+>>>>>>> a4eae49 (Update scripts in package.json for front-end setup)
   },
   "author": "",
   "license": "ISC",

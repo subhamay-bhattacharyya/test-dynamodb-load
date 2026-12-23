@@ -1,0 +1,5 @@
+{
+  "stackName": "aws-cloud-dictionary-stack",
+  "templateFile": "cloudformation/template.yaml",
+  "parameterFile": "cloudformation/parameters.json"
+}

@@ -1,0 +1,183 @@
+name: Deploy Frontend
+description: Build and deploy React app to Amplify file by {{ github.actor }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      project_name:
+        description: "Project name prefix of the table"
+        required: true
+        default: "proj-ztc"
+      environment:
+        description: "The environment to deploy into"
+        required: true
+        type: environment
+      aws_region:
+        description: "AWS region of the table"
+        required: true
+        default: "us-east-1"
+
+permissions:
+  id-token: write   # OIDC sign-in to AWS
+  contents: read
+
+concurrency:
+  group: deploy-amplify-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  AWS_REGION: ${{ vars.AWS_REGION }}
+  BRANCH_NAME: ${{ vars.BRANCH_NAME || 'main' }}
+  BUILD_DIR: ${{ vars.BUILD_DIR || 'build' }}   # relative to frontend/: 'build' for Create React App, 'dist' for Vite
+  NODE_VERSION: "20"
+
+jobs:
+  config:
+    name: Read environment variables
+    runs-on: ubuntu-26.04
+    environment: ${{ inputs.environment }}
+    outputs:
+      node_version: ${{ steps.read.outputs.node_version }}
+      role_to_assume: ${{ steps.role.outputs.role_to_assume }}
+      role_session_name: ${{ steps.role.outputs.role_session_name }}
+    steps:
+      - name: Read variables from environment
+        id: read
+        run: |
+          echo "node_version=${{ vars.NODE_VERSION }}" >> "$GITHUB_OUTPUT"
+
+      - name: Generate role details
+        id: role
+        env:
+          AWS_ACCOUNT_ID: ${{ vars.AWS_ACCOUNT_ID }}
+          AWS_OIDC_ROLE_NAME: ${{ vars.AWS_OIDC_ROLE_NAME }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          ROLE_TO_ASSUME="arn:aws:iam::${AWS_ACCOUNT_ID}:role/${AWS_OIDC_ROLE_NAME}"
+          ROLE_SESSION_NAME="gha-deploy-amplify-${RUN_ID}"
+          echo "role_to_assume=${ROLE_TO_ASSUME}" >> "$GITHUB_OUTPUT"
+          echo "role_session_name=${ROLE_SESSION_NAME}" >> "$GITHUB_OUTPUT"
+          {
+            echo "## AWS role details"
+            echo ""
+            echo "| Name | Value |"
+            echo "| --- | --- |"
+            echo "| role-to-assume | \`${ROLE_TO_ASSUME}\` |"
+            echo "| role-session-name | \`${ROLE_SESSION_NAME}\` |"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  build-and-deploy:
+    name: Build React app and deploy
+    needs: config
+    runs-on: ubuntu-26.04
+    environment: ${{ inputs.environment }} 
+
+    defaults:
+      run:
+        working-directory: front-end   # every run: step executes inside the React app folder
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7.0.1
+
+      - name: Load stack name from config
+        working-directory: .
+        run: |
+          STACK_NAME=$(jq -r '.stackName' cloudformation/stack-config.json)
+          if [ -z "$STACK_NAME" ] || [ "$STACK_NAME" = "null" ]; then
+            echo "::error::stackName not found in cloudformation/stack-config.json"
+            exit 1
+          fi
+          echo "STACK_NAME=${STACK_NAME}" >> "$GITHUB_ENV"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: front-end/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run tests (if defined)
+        run: npm run test --if-present -- --watchAll=false
+
+      - name: Build React app
+        run: npm run build
+        env:
+          CI: "false"   # Create React App treats warnings as errors when CI=true
+          # Build-time config for the React app, for example:
+          # REACT_APP_API_URL: ${{ vars.REACT_APP_API_URL }}
+          # VITE_API_URL: ${{ vars.VITE_API_URL }}
+
+      - name: Verify build output
+        run: |
+          if [ ! -f "${BUILD_DIR}/index.html" ]; then
+            echo "::error::${BUILD_DIR}/index.html not found. Check BUILD_DIR."
+            exit 1
+          fi
+
+      - name: Configure AWS credentials (OIDC)
+        uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
+          role-session-name: gh-deploy-react-${{ github.run_id }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Look up Amplify app ID from stack
+        run: |
+          APP_ID=$(aws cloudformation describe-stacks \
+            --stack-name "$STACK_NAME" \
+            --query "Stacks[0].Outputs[?OutputKey=='AppId'].OutputValue" \
+            --output text)
+          echo "APP_ID=${APP_ID}" >> "$GITHUB_ENV"
+
+      - name: Package build output
+        run: (cd "$BUILD_DIR" && zip -qr "$RUNNER_TEMP/build.zip" .)
+
+      - name: Deploy to Amplify
+        run: |
+          DEPLOY=$(aws amplify create-deployment \
+            --app-id "$APP_ID" \
+            --branch-name "$BRANCH_NAME" \
+            --output json)
+          JOB_ID=$(echo "$DEPLOY" | jq -r '.jobId')
+          UPLOAD_URL=$(echo "$DEPLOY" | jq -r '.zipUploadUrl')
+
+          curl -sf --upload-file "$RUNNER_TEMP/build.zip" "$UPLOAD_URL"
+
+          aws amplify start-deployment \
+            --app-id "$APP_ID" \
+            --branch-name "$BRANCH_NAME" \
+            --job-id "$JOB_ID" > /dev/null
+
+          for i in $(seq 1 60); do
+            STATUS=$(aws amplify get-job \
+              --app-id "$APP_ID" \
+              --branch-name "$BRANCH_NAME" \
+              --job-id "$JOB_ID" \
+              --query 'job.summary.status' \
+              --output text)
+            echo "Amplify job $JOB_ID: $STATUS"
+            case "$STATUS" in
+              SUCCEED) break ;;
+              FAILED|CANCELLED) echo "::error::Amplify deployment $STATUS"; exit 1 ;;
+            esac
+            sleep 10
+            if [ "$i" -eq 60 ]; then echo "::error::Timed out waiting for Amplify"; exit 1; fi
+          done
+
+      - name: Write job summary
+        if: always()
+        run: |
+          SITE_URL=$(aws cloudformation describe-stacks \
+            --stack-name "$STACK_NAME" \
+            --query "Stacks[0].Outputs[?OutputKey=='SiteUrl'].OutputValue" \
+            --output text 2>/dev/null || echo "unavailable")
+          {
+            echo "### Amplify deployment"
+            echo "- Stack: \`${STACK_NAME}\`"
+            echo "- Branch: \`${BRANCH_NAME}\`"
+            echo "- Site URL: ${SITE_URL}"
+          } >> "$GITHUB_STEP_SUMMARY"

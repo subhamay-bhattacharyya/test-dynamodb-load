@@ -1,5 +1,5 @@
 {
-  "stackName": "amplify-app",
+  "stackName": "aws-cloud-dictionary-test-stack",
   "templateFile": "cloudformation/template.yaml",
   "parameterFile": "cloudformation/parameters.json"
 }

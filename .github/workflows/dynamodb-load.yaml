@@ -99,8 +99,12 @@ jobs:
         run: |
           ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
           TABLE_NAME="${PROJECT_NAME}-${TABLE_BASE_NAME}-${ACCOUNT_ID}-${ENVIRONMENT}-${AWS_REGION}"
+          TABLE_JSON=$(jq -cn --arg table_name "${TABLE_NAME}" --arg environment "${ENVIRONMENT}" \
+            '{table_name: $table_name, environment: $environment}')
           echo "table_name=${TABLE_NAME}" >> "$GITHUB_OUTPUT"
+          echo "table_json=${TABLE_JSON}" >> "$GITHUB_OUTPUT"
           echo "Target table: ${TABLE_NAME}"
+          echo "Table JSON: ${TABLE_JSON}"
           {
             echo "## DynamoDB table"
             echo ""

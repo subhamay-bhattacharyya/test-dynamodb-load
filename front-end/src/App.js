@@ -7,7 +7,7 @@ const App = () => {
   const [searchTerm, setSearchTerm] = useState('');
   const [filteredTerms, setFilteredTerms] = useState([]);
 
-  const apiUrl = 'https://c5c3ylvzh7.execute-api.us-east-1.amazonaws.com/v1'; // Replace with your API Gateway URL
+  const apiUrl = 'https://cloud-dictionary-api.aws-projects.space/v1'; // Replace with your API Gateway URL
 
   const handleSearch = () => {
     console.log('Fetching data from API...');

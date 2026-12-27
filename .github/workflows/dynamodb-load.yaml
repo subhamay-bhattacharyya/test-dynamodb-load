@@ -119,7 +119,7 @@ jobs:
           TABLE_NAME: ${{ steps.table.outputs.table_name }}
           AWS_REGION: ${{ inputs.aws_region }}
         run: >
-          python3 seed-data/csv_to_dynamodb_json.py
+          python3 seed-data/csv-to-dynamodb-json.py
           "${CSV_PATH}"
           "${TABLE_NAME}"
           --region "${AWS_REGION}"

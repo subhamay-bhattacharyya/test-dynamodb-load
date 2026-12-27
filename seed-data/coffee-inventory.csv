@@ -1,0 +1,201 @@
+coffeeId,productName,category,sku,size,supplier,storeLocation,roast,origin,unitCost,unitPrice,quantityOnHand,reorderLevel,leadTimeDays,status,lastRestocked,allergens
+CF-000001,Espresso Forte 1kg,Espresso Beans,SKU-ESP-7912,1kg,Metro Bean Supply,Downtown,Dark,Blend,13.35,26.59,153,13,1,In Stock,2026-12-16,
+CF-000002,Brazil Santos 250g,Single Origin Beans,SKU-SIN-4611,250g,Cerrado Exports,University Campus,Medium,Brazil,10.92,27.99,35,40,5,Low Stock,2026-11-04,
+CF-000003,Ethiopia Yirgacheffe 250g,Single Origin Beans,SKU-SIN-2519,250g,Highland Roasters Co.,Downtown,Light,Ethiopia,19.88,42.63,2,14,5,Discontinued,2026-12-14,
+CF-000004,Croissant (Frozen) case of 48,Bakery,SKU-BAK-7201,case of 48,Bakehouse Frozen,University Campus,,,1.16,3.35,83,51,1,In Stock,2026-08-31,gluten; eggs
+CF-000005,Blueberry Muffin Mix case of 24,Bakery,SKU-BAK-4814,case of 24,Bakehouse Frozen,Westside,,,2.96,4.95,40,19,1,In Stock,2026-09-09,gluten; eggs
+CF-000006,Brown Sugar Syrup 1L,Syrups & Sauces,SKU-SYR-2169,1L,Flavor House,Airport,,,6.25,13.65,97,28,7,In Stock,2026-09-29,
+CF-000007,Caramel Sauce 750ml,Syrups & Sauces,SKU-SYR-6313,750ml,Flavor House,Airport,,,7.31,14.85,102,45,1,In Stock,2026-10-01,
+CF-000008,Guatemala Antigua 1kg,Single Origin Beans,SKU-SIN-9179,1kg,Antigua Estates Ltd.,Westside,Medium-Dark,Guatemala,15.1,25.76,122,41,5,In Stock,2026-11-30,
+CF-000009,Cold Brew Blend 5L,Cold Brew Concentrate,SKU-COL-7543,5L,Brewline Foods,Airport,Medium-Dark,Blend,9.16,25.57,189,39,3,In Stock,2026-11-03,
+CF-000010,Decaf Swiss Water 1kg,Decaf Beans,SKU-DEC-7916,1kg,Andes Coffee Traders,Downtown,Medium,Colombia,15.32,25.67,3,12,7,Low Stock,2026-09-17,
+CF-000011,Cinnamon Roll Dough case of 48,Bakery,SKU-BAK-2876,case of 48,Bakehouse Frozen,University Campus,,,1.94,4.56,24,21,7,In Stock,2026-10-01,gluten; eggs
+CF-000012,Chai Concentrate 100g,Tea,SKU-TEA-3927,100g,Spice Route Foods,Downtown,,,8.18,15.16,73,5,7,In Stock,2026-10-24,
+CF-000013,Earl Grey Loose Leaf 100g,Tea,SKU-TEA-1009,100g,Tea Garden Partners,University Campus,,,13.13,37.03,175,39,7,In Stock,2026-09-01,
+CF-000014,Pour-Over Filter Papers pack of 100,Brew Equipment Consumables,SKU-BRE-4946,pack of 100,Brewline Foods,Downtown,,,0.06,0.13,120,58,7,In Stock,2026-12-20,
+CF-000015,Brazil Santos 5kg,Single Origin Beans,SKU-SIN-8787,5kg,Cerrado Exports,Airport,Medium,Brazil,11.65,19.93,86,53,7,In Stock,2026-12-11,
+CF-000016,Mocha Sauce 1L,Syrups & Sauces,SKU-SYR-6107,1L,Flavor House,University Campus,,,7.99,24.66,105,53,5,In Stock,2026-09-27,
+CF-000017,Cup Sleeves case of 1000,Supplies,SKU-SUP-4770,case of 1000,PackRight Supply,Airport,,,0.03,0.06,0,26,7,Out of Stock,2026-10-18,
+CF-000018,Ethiopia Yirgacheffe 250g,Single Origin Beans,SKU-SIN-9423,250g,Highland Roasters Co.,University Campus,Light,Ethiopia,19.92,33.75,94,9,2,In Stock,2026-12-18,
+CF-000019,Pour-Over Filter Papers pack of 100,Brew Equipment Consumables,SKU-BRE-8749,pack of 100,Brewline Foods,Airport,,,0.07,0.19,104,41,5,In Stock,2026-09-18,
+CF-000020,House Blend 1kg,House Blend Beans,SKU-HOU-2612,1kg,Metro Bean Supply,Westside,Medium,Blend,11.61,25.16,45,31,1,In Stock,2026-10-02,
+CF-000021,Chai Concentrate 100g,Tea,SKU-TEA-8579,100g,Spice Route Foods,Downtown,,,8.08,15.39,12,33,2,Low Stock,2026-11-22,
+CF-000022,Cup Sleeves sleeve of 50,Supplies,SKU-SUP-4872,sleeve of 50,PackRight Supply,Westside,,,0.03,0.1,0,58,2,Out of Stock,2026-12-16,
+CF-000023,Pour-Over Filter Papers pack of 100,Brew Equipment Consumables,SKU-BRE-5345,pack of 100,Brewline Foods,University Campus,,,0.07,0.16,1,8,5,Low Stock,2026-11-08,
+CF-000024,Compostable Lids case of 1000,Supplies,SKU-SUP-6138,case of 1000,EcoPack Direct,Downtown,,,0.06,0.12,147,8,1,In Stock,2026-12-20,
+CF-000025,Reusable Tumbler 16oz each,Retail Merchandise,SKU-RET-4853,each,Brewware Goods,Downtown,,,8.69,20.96,39,59,5,Low Stock,2026-12-19,
+CF-000026,Caramel Sauce 750ml,Syrups & Sauces,SKU-SYR-5272,750ml,Flavor House,University Campus,,,7.59,17.24,123,42,2,In Stock,2026-08-30,
+CF-000027,Caramel Sauce 1L,Syrups & Sauces,SKU-SYR-8508,1L,Flavor House,Downtown,,,7.19,19.23,43,24,7,In Stock,2026-12-26,
+CF-000028,Sumatra Mandheling 5kg,Single Origin Beans,SKU-SIN-5669,5kg,Archipelago Green,Westside,Dark,Indonesia,13.11,26.54,90,27,2,In Stock,2026-11-10,
+CF-000029,Earl Grey Loose Leaf 100g,Tea,SKU-TEA-2891,100g,Tea Garden Partners,Airport,,,14.94,37.16,9,47,1,Low Stock,2026-11-24,
+CF-000030,Brown Sugar Syrup 1L,Syrups & Sauces,SKU-SYR-9004,1L,Flavor House,Downtown,,,6.2,17.04,86,18,3,In Stock,2026-10-24,
+CF-000031,Brazil Santos 5kg,Single Origin Beans,SKU-SIN-5291,5kg,Cerrado Exports,Westside,Medium,Brazil,11.47,23.43,39,5,2,In Stock,2026-10-07,
+CF-000032,Compostable Lids sleeve of 50,Supplies,SKU-SUP-7049,sleeve of 50,EcoPack Direct,Airport,,,0.06,0.19,189,49,7,In Stock,2026-12-23,
+CF-000033,Compostable Lids sleeve of 50,Supplies,SKU-SUP-6862,sleeve of 50,EcoPack Direct,Airport,,,0.05,0.11,66,55,2,In Stock,2026-09-03,
+CF-000034,House Blend 5kg,House Blend Beans,SKU-HOU-4878,5kg,Metro Bean Supply,Airport,Medium,Blend,11.94,35.99,71,31,2,In Stock,2026-08-31,
+CF-000035,Paper Cups 16oz sleeve of 50,Supplies,SKU-SUP-3608,sleeve of 50,PackRight Supply,Westside,,,0.13,0.4,119,55,1,In Stock,2026-11-23,
+CF-000036,Guatemala Antigua 1kg,Single Origin Beans,SKU-SIN-1387,1kg,Antigua Estates Ltd.,Westside,Medium-Dark,Guatemala,14.43,41.94,93,34,2,In Stock,2026-11-29,
+CF-000037,Chai Concentrate 500g,Tea,SKU-TEA-9785,500g,Spice Route Foods,Downtown,,,9.38,29.52,153,22,3,In Stock,2026-11-06,
+CF-000038,Espresso Forte 5kg,Espresso Beans,SKU-ESP-8119,5kg,Metro Bean Supply,University Campus,Dark,Blend,11.62,36.49,0,21,3,Out of Stock,2026-10-12,
+CF-000039,Compostable Lids sleeve of 50,Supplies,SKU-SUP-1027,sleeve of 50,EcoPack Direct,Airport,,,0.06,0.15,0,21,7,Out of Stock,2026-11-02,
+CF-000040,Blueberry Muffin Mix case of 48,Bakery,SKU-BAK-5920,case of 48,Bakehouse Frozen,University Campus,,,2.52,6.71,58,26,7,In Stock,2026-09-26,gluten; eggs
+CF-000041,Paper Cups 16oz case of 1000,Supplies,SKU-SUP-7211,case of 1000,PackRight Supply,University Campus,,,0.14,0.29,11,13,2,Low Stock,2026-08-29,
+CF-000042,Paper Cups 12oz sleeve of 50,Supplies,SKU-SUP-8238,sleeve of 50,PackRight Supply,Airport,,,0.12,0.23,138,55,5,In Stock,2026-10-29,
+CF-000043,Reusable Tumbler 16oz each,Retail Merchandise,SKU-RET-4848,each,Brewware Goods,Airport,,,10.11,20.77,133,47,3,In Stock,2026-12-16,
+CF-000044,Whole Milk 1gal,Dairy,SKU-DAI-7790,1gal,Valley Creamery,Airport,,,1.22,2.43,54,35,7,In Stock,2026-10-30,milk
+CF-000045,Cinnamon Roll Dough case of 48,Bakery,SKU-BAK-2746,case of 48,Bakehouse Frozen,Airport,,,1.85,3.4,0,49,5,Out of Stock,2026-09-22,gluten; eggs
+CF-000046,Almond Milk (Unsweetened) 1.89L,Dairy Alternatives,SKU-DAI-8612,1.89L,Green Field Dairy-Free,University Campus,,,1.96,3.92,9,59,7,Low Stock,2026-09-16,tree nuts
+CF-000047,Cup Sleeves case of 1000,Supplies,SKU-SUP-5246,case of 1000,PackRight Supply,University Campus,,,0.03,0.07,137,15,2,In Stock,2026-10-31,
+CF-000048,Pour-Over Filter Papers pack of 100,Brew Equipment Consumables,SKU-BRE-9849,pack of 100,Brewline Foods,Airport,,,0.07,0.12,109,23,1,In Stock,2026-11-17,
+CF-000049,Cold Brew Blend 1L,Cold Brew Concentrate,SKU-COL-6421,1L,Brewline Foods,Westside,Medium-Dark,Blend,9.76,18.0,0,18,7,Out of Stock,2026-11-05,
+CF-000050,Paper Cups 16oz sleeve of 50,Supplies,SKU-SUP-7232,sleeve of 50,PackRight Supply,Downtown,,,0.13,0.3,60,54,5,In Stock,2026-09-09,
+CF-000051,Croissant (Frozen) case of 48,Bakery,SKU-BAK-4613,case of 48,Bakehouse Frozen,Airport,,,1.2,3.56,198,58,5,In Stock,2026-09-16,gluten; eggs
+CF-000052,Brown Sugar Syrup 1L,Syrups & Sauces,SKU-SYR-3704,1L,Flavor House,Airport,,,6.03,13.4,151,47,5,In Stock,2026-09-26,
+CF-000053,Colombia Huila 1kg,Single Origin Beans,SKU-SIN-8564,1kg,Andes Coffee Traders,Downtown,Medium,Colombia,14.93,39.73,45,10,2,In Stock,2026-09-08,
+CF-000054,Mocha Sauce 1L,Syrups & Sauces,SKU-SYR-7906,1L,Flavor House,Downtown,,,6.87,15.99,124,26,3,In Stock,2026-11-22,
+CF-000055,Reusable Tumbler 16oz each,Retail Merchandise,SKU-RET-1659,each,Brewware Goods,Airport,,,10.33,17.39,45,27,1,In Stock,2026-09-19,
+CF-000056,Whole Milk 1gal,Dairy,SKU-DAI-8619,1gal,Valley Creamery,University Campus,,,1.42,2.81,180,35,3,In Stock,2026-11-30,milk
+CF-000057,Oat Milk (Barista) 946ml,Dairy Alternatives,SKU-DAI-6111,946ml,Green Field Dairy-Free,Westside,,,2.63,4.9,1,24,7,Low Stock,2026-08-31,may contain tree nuts
+CF-000058,Paper Cups 12oz sleeve of 50,Supplies,SKU-SUP-2983,sleeve of 50,PackRight Supply,Downtown,,,0.11,0.3,123,45,7,In Stock,2026-09-10,
+CF-000059,Croissant (Frozen) case of 48,Bakery,SKU-BAK-9031,case of 48,Bakehouse Frozen,Westside,,,1.17,2.0,154,46,1,In Stock,2026-09-13,gluten; eggs
+CF-000060,Blueberry Muffin Mix case of 48,Bakery,SKU-BAK-9817,case of 48,Bakehouse Frozen,Westside,,,2.96,6.8,121,51,5,In Stock,2026-10-10,gluten; eggs
+CF-000061,Compostable Lids case of 1000,Supplies,SKU-SUP-8613,case of 1000,EcoPack Direct,Westside,,,0.06,0.12,126,10,7,In Stock,2026-11-26,
+CF-000062,Chai Concentrate 100g,Tea,SKU-TEA-5581,100g,Spice Route Foods,University Campus,,,8.6,18.23,2,36,7,Discontinued,2026-11-14,
+CF-000063,Ethiopia Yirgacheffe 5kg,Single Origin Beans,SKU-SIN-4937,5kg,Highland Roasters Co.,Westside,Light,Ethiopia,21.03,36.53,194,51,5,In Stock,2026-09-21,
+CF-000064,Cup Sleeves sleeve of 50,Supplies,SKU-SUP-8753,sleeve of 50,PackRight Supply,University Campus,,,0.03,0.06,198,49,7,In Stock,2026-11-10,
+CF-000065,Compostable Lids case of 1000,Supplies,SKU-SUP-4155,case of 1000,EcoPack Direct,Downtown,,,0.06,0.14,55,24,3,In Stock,2026-09-26,
+CF-000066,Almond Milk (Unsweetened) 946ml,Dairy Alternatives,SKU-DAI-5636,946ml,Green Field Dairy-Free,Airport,,,2.05,4.87,186,51,1,In Stock,2026-10-12,tree nuts
+CF-000067,Green Tea Matcha Powder 100g,Tea,SKU-TEA-1893,100g,Kyoto Leaf Co.,University Campus,,,27.73,57.78,121,50,7,In Stock,2026-12-22,
+CF-000068,Decaf Swiss Water 1kg,Decaf Beans,SKU-DEC-4020,1kg,Andes Coffee Traders,University Campus,Medium,Colombia,15.37,24.89,136,23,1,In Stock,2026-11-14,
+CF-000069,Reusable Tumbler 16oz each,Retail Merchandise,SKU-RET-3444,each,Brewware Goods,University Campus,,,10.5,23.53,23,9,7,In Stock,2026-12-08,
+CF-000070,Brazil Santos 250g,Single Origin Beans,SKU-SIN-9561,250g,Cerrado Exports,Westside,Medium,Brazil,10.6,29.92,101,43,5,In Stock,2026-09-19,
+CF-000071,Cup Sleeves case of 1000,Supplies,SKU-SUP-2625,case of 1000,PackRight Supply,Airport,,,0.03,0.1,40,24,2,In Stock,2026-10-10,
+CF-000072,Mocha Sauce 750ml,Syrups & Sauces,SKU-SYR-8699,750ml,Flavor House,Downtown,,,6.57,12.34,7,9,3,Low Stock,2026-10-31,
+CF-000073,Vanilla Syrup 1L,Syrups & Sauces,SKU-SYR-5334,1L,Flavor House,Airport,,,7.0,19.07,0,34,7,Out of Stock,2026-11-28,
+CF-000074,Compostable Lids sleeve of 50,Supplies,SKU-SUP-3718,sleeve of 50,EcoPack Direct,University Campus,,,0.06,0.16,41,22,3,In Stock,2026-12-20,
+CF-000075,Cup Sleeves sleeve of 50,Supplies,SKU-SUP-9090,sleeve of 50,PackRight Supply,Downtown,,,0.03,0.06,159,30,5,In Stock,2026-10-19,
+CF-000076,Guatemala Antigua 1kg,Single Origin Beans,SKU-SIN-1339,1kg,Antigua Estates Ltd.,Downtown,Medium-Dark,Guatemala,16.36,41.98,6,6,3,Low Stock,2026-09-11,
+CF-000077,Almond Milk (Unsweetened) 1.89L,Dairy Alternatives,SKU-DAI-9056,1.89L,Green Field Dairy-Free,Westside,,,2.21,5.1,19,22,1,Low Stock,2026-11-02,tree nuts
+CF-000078,Croissant (Frozen) case of 48,Bakery,SKU-BAK-9117,case of 48,Bakehouse Frozen,Westside,,,1.08,2.89,27,59,3,Low Stock,2026-09-30,gluten; eggs
+CF-000079,Guatemala Antigua 1kg,Single Origin Beans,SKU-SIN-9431,1kg,Antigua Estates Ltd.,Westside,Medium-Dark,Guatemala,13.92,27.89,116,12,1,In Stock,2026-09-08,
+CF-000080,Paper Cups 16oz sleeve of 50,Supplies,SKU-SUP-1845,sleeve of 50,PackRight Supply,University Campus,,,0.13,0.28,167,53,2,In Stock,2026-09-21,
+CF-000081,Decaf Swiss Water 1kg,Decaf Beans,SKU-DEC-4920,1kg,Andes Coffee Traders,University Campus,Medium,Colombia,16.76,45.54,0,12,2,Out of Stock,2026-10-08,
+CF-000082,Ethiopia Yirgacheffe 5kg,Single Origin Beans,SKU-SIN-3522,5kg,Highland Roasters Co.,University Campus,Light,Ethiopia,18.54,36.33,177,58,5,In Stock,2026-12-12,
+CF-000083,Brown Sugar Syrup 1L,Syrups & Sauces,SKU-SYR-4122,1L,Flavor House,Airport,,,6.54,20.72,58,20,7,In Stock,2026-11-08,
+CF-000084,Sumatra Mandheling 1kg,Single Origin Beans,SKU-SIN-1042,1kg,Archipelago Green,University Campus,Dark,Indonesia,15.03,44.59,156,26,3,In Stock,2026-11-23,
+CF-000085,Pour-Over Filter Papers pack of 100,Brew Equipment Consumables,SKU-BRE-8460,pack of 100,Brewline Foods,Airport,,,0.07,0.17,166,26,3,In Stock,2026-11-09,
+CF-000086,Caramel Sauce 1L,Syrups & Sauces,SKU-SYR-7246,1L,Flavor House,Airport,,,6.9,19.6,129,7,5,In Stock,2026-09-28,
+CF-000087,Pour-Over Filter Papers pack of 100,Brew Equipment Consumables,SKU-BRE-9617,pack of 100,Brewline Foods,Downtown,,,0.07,0.22,139,26,5,In Stock,2026-12-15,
+CF-000088,Cold Brew Blend 5L,Cold Brew Concentrate,SKU-COL-7512,5L,Brewline Foods,University Campus,Medium-Dark,Blend,10.95,34.51,77,9,1,In Stock,2026-11-14,
+CF-000089,Cinnamon Roll Dough case of 48,Bakery,SKU-BAK-2121,case of 48,Bakehouse Frozen,University Campus,,,1.95,5.89,46,36,2,In Stock,2026-10-09,gluten; eggs
+CF-000090,Vanilla Syrup 750ml,Syrups & Sauces,SKU-SYR-3725,750ml,Flavor House,Downtown,,,6.56,11.53,71,45,3,In Stock,2026-11-01,
+CF-000091,Guatemala Antigua 1kg,Single Origin Beans,SKU-SIN-7751,1kg,Antigua Estates Ltd.,Airport,Medium-Dark,Guatemala,16.6,34.35,91,28,7,In Stock,2026-10-21,
+CF-000092,Oat Milk (Barista) 946ml,Dairy Alternatives,SKU-DAI-3344,946ml,Green Field Dairy-Free,Westside,,,2.21,6.62,172,44,2,In Stock,2026-09-02,may contain tree nuts
+CF-000093,Mocha Sauce 1L,Syrups & Sauces,SKU-SYR-9955,1L,Flavor House,Downtown,,,6.75,10.9,130,56,2,In Stock,2026-10-02,
+CF-000094,Cup Sleeves case of 1000,Supplies,SKU-SUP-5949,case of 1000,PackRight Supply,Westside,,,0.03,0.06,149,32,2,In Stock,2026-09-10,
+CF-000095,Reusable Tumbler 16oz each,Retail Merchandise,SKU-RET-7484,each,Brewware Goods,Downtown,,,9.11,22.91,117,41,3,In Stock,2026-12-25,
+CF-000096,Kenya AA 5kg,Single Origin Beans,SKU-SIN-6772,5kg,Rift Valley Imports,Airport,Light,Kenya,22.81,66.89,82,23,2,In Stock,2026-10-11,
+CF-000097,Mocha Sauce 750ml,Syrups & Sauces,SKU-SYR-8222,750ml,Flavor House,University Campus,,,7.4,22.54,0,46,1,Out of Stock,2026-09-18,
+CF-000098,Decaf Swiss Water 250g,Decaf Beans,SKU-DEC-9837,250g,Andes Coffee Traders,University Campus,Medium,Colombia,18.71,39.72,5,31,3,Low Stock,2026-09-18,
+CF-000099,Oat Milk (Barista) 1.89L,Dairy Alternatives,SKU-DAI-2886,1.89L,Green Field Dairy-Free,Downtown,,,2.71,8.43,143,56,5,In Stock,2026-09-16,may contain tree nuts
+CF-000100,Cold Brew Blend 1L,Cold Brew Concentrate,SKU-COL-2479,1L,Brewline Foods,Downtown,Medium-Dark,Blend,10.93,30.15,173,30,5,In Stock,2026-11-11,
+CF-000101,Mocha Sauce 750ml,Syrups & Sauces,SKU-SYR-7086,750ml,Flavor House,Airport,,,7.1,19.0,146,48,1,In Stock,2026-09-13,
+CF-000102,Reusable Tumbler 16oz each,Retail Merchandise,SKU-RET-2035,each,Brewware Goods,University Campus,,,10.02,31.15,82,25,5,In Stock,2026-10-06,
+CF-000103,Paper Cups 16oz sleeve of 50,Supplies,SKU-SUP-4846,sleeve of 50,PackRight Supply,Airport,,,0.13,0.4,54,24,7,In Stock,2026-12-15,
+CF-000104,Cinnamon Roll Dough case of 48,Bakery,SKU-BAK-3531,case of 48,Bakehouse Frozen,Downtown,,,1.84,5.74,157,49,5,In Stock,2026-10-13,gluten; eggs
+CF-000105,Pour-Over Filter Papers pack of 100,Brew Equipment Consumables,SKU-BRE-4868,pack of 100,Brewline Foods,Downtown,,,0.08,0.16,163,49,3,In Stock,2026-11-01,
+CF-000106,Blueberry Muffin Mix case of 48,Bakery,SKU-BAK-4475,case of 48,Bakehouse Frozen,Downtown,,,2.52,5.14,129,12,7,In Stock,2026-12-16,gluten; eggs
+CF-000107,Kenya AA 1kg,Single Origin Beans,SKU-SIN-4538,1kg,Rift Valley Imports,University Campus,Light,Kenya,20.18,36.35,4,41,2,Discontinued,2026-12-01,
+CF-000108,Cold Brew Blend 1L,Cold Brew Concentrate,SKU-COL-1422,1L,Brewline Foods,Downtown,Medium-Dark,Blend,9.5,30.16,58,13,2,In Stock,2026-12-13,
+CF-000109,Croissant (Frozen) case of 24,Bakery,SKU-BAK-7897,case of 24,Bakehouse Frozen,Downtown,,,1.15,1.87,0,21,7,Out of Stock,2026-09-24,gluten; eggs
+CF-000110,Sumatra Mandheling 1kg,Single Origin Beans,SKU-SIN-1710,1kg,Archipelago Green,University Campus,Dark,Indonesia,13.92,30.34,33,42,7,Low Stock,2026-11-29,
+CF-000111,Oat Cookies (Single Serve) box of 12,Retail Snacks,SKU-RET-8267,box of 12,Snack Circuit Wholesale,Downtown,,,0.78,1.85,58,30,1,In Stock,2026-10-26,gluten; oats
+CF-000112,Chamomile Tea Bags 100g,Tea,SKU-TEA-9692,100g,Tea Garden Partners,Westside,,,5.73,11.69,129,45,3,In Stock,2026-11-09,
+CF-000113,Compostable Lids sleeve of 50,Supplies,SKU-SUP-4522,sleeve of 50,EcoPack Direct,Westside,,,0.07,0.12,188,46,5,In Stock,2026-09-26,
+CF-000114,Vanilla Syrup 1L,Syrups & Sauces,SKU-SYR-6120,1L,Flavor House,University Campus,,,6.4,14.88,112,31,3,In Stock,2026-11-03,
+CF-000115,Cold Brew Blend 5L,Cold Brew Concentrate,SKU-COL-3131,5L,Brewline Foods,Downtown,Medium-Dark,Blend,8.98,26.32,106,10,7,In Stock,2026-09-15,
+CF-000116,Chai Concentrate 100g,Tea,SKU-TEA-6119,100g,Spice Route Foods,Downtown,,,8.42,25.24,67,53,3,In Stock,2026-11-21,
+CF-000117,Half & Half 1gal,Dairy,SKU-DAI-2882,1gal,Valley Creamery,Airport,,,1.7,3.33,154,11,3,In Stock,2026-11-10,milk
+CF-000118,Compostable Lids sleeve of 50,Supplies,SKU-SUP-6062,sleeve of 50,EcoPack Direct,University Campus,,,0.06,0.16,96,49,3,In Stock,2026-11-23,
+CF-000119,Ethiopia Yirgacheffe 250g,Single Origin Beans,SKU-SIN-1502,250g,Highland Roasters Co.,Airport,Light,Ethiopia,20.67,51.8,0,30,1,Out of Stock,2026-09-24,
+CF-000120,Cinnamon Roll Dough case of 48,Bakery,SKU-BAK-2391,case of 48,Bakehouse Frozen,Airport,,,1.87,3.46,170,24,1,In Stock,2026-10-12,gluten; eggs
+CF-000121,Oat Milk (Barista) 946ml,Dairy Alternatives,SKU-DAI-5475,946ml,Green Field Dairy-Free,Downtown,,,2.56,5.21,161,47,2,In Stock,2026-11-04,may contain tree nuts
+CF-000122,Croissant (Frozen) case of 48,Bakery,SKU-BAK-4612,case of 48,Bakehouse Frozen,Downtown,,,1.02,2.74,121,42,5,In Stock,2026-12-22,gluten; eggs
+CF-000123,Ethiopia Yirgacheffe 250g,Single Origin Beans,SKU-SIN-2965,250g,Highland Roasters Co.,Westside,Light,Ethiopia,18.04,34.96,88,13,1,In Stock,2026-11-16,
+CF-000124,Compostable Lids sleeve of 50,Supplies,SKU-SUP-7505,sleeve of 50,EcoPack Direct,Westside,,,0.06,0.15,110,19,1,In Stock,2026-12-18,
+CF-000125,Colombia Huila 1kg,Single Origin Beans,SKU-SIN-7843,1kg,Andes Coffee Traders,Downtown,Medium,Colombia,16.11,48.0,145,41,3,In Stock,2026-09-28,
+CF-000126,Paper Cups 12oz sleeve of 50,Supplies,SKU-SUP-8155,sleeve of 50,PackRight Supply,Airport,,,0.14,0.26,137,44,1,In Stock,2026-12-16,
+CF-000127,Compostable Lids case of 1000,Supplies,SKU-SUP-3754,case of 1000,EcoPack Direct,Downtown,,,0.06,0.13,81,24,1,In Stock,2026-11-15,
+CF-000128,Whole Milk half-gal,Dairy,SKU-DAI-3399,half-gal,Valley Creamery,Airport,,,1.33,4.17,107,46,3,In Stock,2026-12-14,milk
+CF-000129,Almond Milk (Unsweetened) 946ml,Dairy Alternatives,SKU-DAI-8354,946ml,Green Field Dairy-Free,University Campus,,,2.34,6.2,143,16,7,In Stock,2026-10-29,tree nuts
+CF-000130,Chamomile Tea Bags 100g,Tea,SKU-TEA-1920,100g,Tea Garden Partners,Downtown,,,6.31,14.83,116,45,3,In Stock,2026-10-13,
+CF-000131,Earl Grey Loose Leaf 500g,Tea,SKU-TEA-9307,500g,Tea Garden Partners,Westside,,,14.18,23.98,82,58,5,In Stock,2026-10-10,
+CF-000132,Guatemala Antigua 1kg,Single Origin Beans,SKU-SIN-3471,1kg,Antigua Estates Ltd.,Westside,Medium-Dark,Guatemala,17.02,42.8,139,17,1,In Stock,2026-10-24,
+CF-000133,House Blend 5kg,House Blend Beans,SKU-HOU-8172,5kg,Metro Bean Supply,Airport,Medium,Blend,12.49,21.67,16,46,5,Low Stock,2026-09-28,
+CF-000134,Blueberry Muffin Mix case of 48,Bakery,SKU-BAK-6482,case of 48,Bakehouse Frozen,University Campus,,,3.11,6.9,68,54,1,In Stock,2026-09-17,gluten; eggs
+CF-000135,House Blend 5kg,House Blend Beans,SKU-HOU-2335,5kg,Metro Bean Supply,Airport,Medium,Blend,10.58,29.18,86,47,7,In Stock,2026-11-15,
+CF-000136,Croissant (Frozen) case of 48,Bakery,SKU-BAK-2388,case of 48,Bakehouse Frozen,Westside,,,1.26,3.42,23,30,3,Low Stock,2026-08-29,gluten; eggs
+CF-000137,Chai Concentrate 100g,Tea,SKU-TEA-7937,100g,Spice Route Foods,University Campus,,,8.97,26.25,187,52,7,In Stock,2026-12-16,
+CF-000138,Colombia Huila 1kg,Single Origin Beans,SKU-SIN-4711,1kg,Andes Coffee Traders,Airport,Medium,Colombia,13.93,43.49,151,26,2,In Stock,2026-12-03,
+CF-000139,Sumatra Mandheling 1kg,Single Origin Beans,SKU-SIN-6517,1kg,Archipelago Green,Airport,Dark,Indonesia,15.28,26.92,189,54,7,In Stock,2026-12-23,
+CF-000140,Cinnamon Roll Dough case of 24,Bakery,SKU-BAK-8170,case of 24,Bakehouse Frozen,Westside,,,1.74,5.1,97,54,1,In Stock,2026-09-26,gluten; eggs
+CF-000141,Blueberry Muffin Mix case of 24,Bakery,SKU-BAK-9749,case of 24,Bakehouse Frozen,University Campus,,,3.14,8.09,168,53,2,In Stock,2026-11-28,gluten; eggs
+CF-000142,Reusable Tumbler 16oz each,Retail Merchandise,SKU-RET-7256,each,Brewware Goods,Westside,,,9.42,29.35,106,33,7,In Stock,2026-09-19,
+CF-000143,Oat Milk (Barista) 946ml,Dairy Alternatives,SKU-DAI-7081,946ml,Green Field Dairy-Free,Downtown,,,2.64,4.81,0,21,7,Out of Stock,2026-10-27,may contain tree nuts
+CF-000144,Espresso Forte 5kg,Espresso Beans,SKU-ESP-8167,5kg,Metro Bean Supply,Airport,Dark,Blend,11.33,21.03,71,33,1,In Stock,2026-09-12,
+CF-000145,Cup Sleeves case of 1000,Supplies,SKU-SUP-2337,case of 1000,PackRight Supply,Airport,,,0.03,0.07,91,30,3,In Stock,2026-11-08,
+CF-000146,Colombia Huila 1kg,Single Origin Beans,SKU-SIN-1627,1kg,Andes Coffee Traders,Westside,Medium,Colombia,16.14,47.49,84,46,3,In Stock,2026-12-10,
+CF-000147,Decaf Swiss Water 1kg,Decaf Beans,SKU-DEC-3449,1kg,Andes Coffee Traders,Westside,Medium,Colombia,16.8,27.02,0,10,7,Out of Stock,2026-11-30,
+CF-000148,Espresso Forte 5kg,Espresso Beans,SKU-ESP-2816,5kg,Metro Bean Supply,Downtown,Dark,Blend,11.8,21.18,138,20,5,In Stock,2026-12-19,
+CF-000149,Caramel Sauce 750ml,Syrups & Sauces,SKU-SYR-2402,750ml,Flavor House,University Campus,,,7.0,11.22,134,27,7,In Stock,2026-12-04,
+CF-000150,Sumatra Mandheling 5kg,Single Origin Beans,SKU-SIN-8702,5kg,Archipelago Green,Westside,Dark,Indonesia,14.25,40.73,137,37,1,In Stock,2026-09-07,
+CF-000151,Blueberry Muffin Mix case of 48,Bakery,SKU-BAK-6447,case of 48,Bakehouse Frozen,Downtown,,,2.99,6.49,36,9,2,In Stock,2026-09-20,gluten; eggs
+CF-000152,Croissant (Frozen) case of 48,Bakery,SKU-BAK-3986,case of 48,Bakehouse Frozen,Downtown,,,1.21,2.27,177,54,2,In Stock,2026-10-08,gluten; eggs
+CF-000153,Oat Cookies (Single Serve) box of 12,Retail Snacks,SKU-RET-6080,box of 12,Snack Circuit Wholesale,Westside,,,0.83,1.39,98,17,7,In Stock,2026-08-30,gluten; oats
+CF-000154,Reusable Tumbler 16oz each,Retail Merchandise,SKU-RET-6438,each,Brewware Goods,Downtown,,,8.64,22.77,36,23,3,In Stock,2026-09-08,
+CF-000155,Blueberry Muffin Mix case of 48,Bakery,SKU-BAK-9151,case of 48,Bakehouse Frozen,University Campus,,,3.09,8.62,77,29,3,In Stock,2026-10-25,gluten; eggs
+CF-000156,Brazil Santos 5kg,Single Origin Beans,SKU-SIN-2680,5kg,Cerrado Exports,University Campus,Medium,Brazil,11.47,26.25,19,57,1,Low Stock,2026-11-16,
+CF-000157,Green Tea Matcha Powder 500g,Tea,SKU-TEA-1693,500g,Kyoto Leaf Co.,Westside,,,28.32,77.83,105,15,3,In Stock,2026-10-31,
+CF-000158,Brown Sugar Syrup 750ml,Syrups & Sauces,SKU-SYR-3339,750ml,Flavor House,Westside,,,5.42,14.2,69,28,7,In Stock,2026-12-24,
+CF-000159,Guatemala Antigua 250g,Single Origin Beans,SKU-SIN-3513,250g,Antigua Estates Ltd.,University Campus,Medium-Dark,Guatemala,13.84,39.38,174,28,5,In Stock,2026-12-23,
+CF-000160,Blueberry Muffin Mix case of 48,Bakery,SKU-BAK-5566,case of 48,Bakehouse Frozen,Downtown,,,3.0,7.55,119,38,2,In Stock,2026-10-05,gluten; eggs
+CF-000161,Colombia Huila 5kg,Single Origin Beans,SKU-SIN-8311,5kg,Andes Coffee Traders,University Campus,Medium,Colombia,13.49,32.76,17,40,2,Low Stock,2026-09-28,
+CF-000162,Pour-Over Filter Papers pack of 100,Brew Equipment Consumables,SKU-BRE-6236,pack of 100,Brewline Foods,Downtown,,,0.07,0.21,29,33,3,Low Stock,2026-12-16,
+CF-000163,Green Tea Matcha Powder 500g,Tea,SKU-TEA-4673,500g,Kyoto Leaf Co.,Airport,,,31.16,85.34,142,49,1,In Stock,2026-10-23,
+CF-000164,Decaf Swiss Water 250g,Decaf Beans,SKU-DEC-3126,250g,Andes Coffee Traders,Downtown,Medium,Colombia,18.22,29.92,160,40,7,In Stock,2026-09-16,
+CF-000165,Sumatra Mandheling 1kg,Single Origin Beans,SKU-SIN-2208,1kg,Archipelago Green,University Campus,Dark,Indonesia,13.74,37.75,140,35,2,In Stock,2026-09-13,
+CF-000166,Sumatra Mandheling 1kg,Single Origin Beans,SKU-SIN-3981,1kg,Archipelago Green,Westside,Dark,Indonesia,13.98,33.94,155,13,2,In Stock,2026-10-07,
+CF-000167,Kenya AA 250g,Single Origin Beans,SKU-SIN-9501,250g,Rift Valley Imports,Downtown,Light,Kenya,21.62,45.11,73,15,3,In Stock,2026-11-13,
+CF-000168,Mocha Sauce 750ml,Syrups & Sauces,SKU-SYR-9234,750ml,Flavor House,Airport,,,7.41,18.39,150,13,2,In Stock,2026-12-16,
+CF-000169,Oat Milk (Barista) 1.89L,Dairy Alternatives,SKU-DAI-5336,1.89L,Green Field Dairy-Free,Westside,,,2.67,6.68,78,57,2,In Stock,2026-12-22,may contain tree nuts
+CF-000170,Colombia Huila 1kg,Single Origin Beans,SKU-SIN-7653,1kg,Andes Coffee Traders,Westside,Medium,Colombia,15.99,39.54,170,46,3,In Stock,2026-11-26,
+CF-000171,Sumatra Mandheling 5kg,Single Origin Beans,SKU-SIN-3353,5kg,Archipelago Green,University Campus,Dark,Indonesia,12.58,28.98,123,35,3,In Stock,2026-10-11,
+CF-000172,Croissant (Frozen) case of 48,Bakery,SKU-BAK-3007,case of 48,Bakehouse Frozen,Westside,,,1.03,2.26,16,40,3,Low Stock,2026-10-29,gluten; eggs
+CF-000173,Caramel Sauce 750ml,Syrups & Sauces,SKU-SYR-3616,750ml,Flavor House,University Campus,,,6.65,13.73,137,29,3,In Stock,2026-11-26,
+CF-000174,Whole Milk 1gal,Dairy,SKU-DAI-2475,1gal,Valley Creamery,Westside,,,1.38,3.34,164,36,5,In Stock,2026-12-25,milk
+CF-000175,Caramel Sauce 750ml,Syrups & Sauces,SKU-SYR-9793,750ml,Flavor House,Downtown,,,7.53,12.63,144,23,1,In Stock,2026-11-21,
+CF-000176,Compostable Lids sleeve of 50,Supplies,SKU-SUP-1838,sleeve of 50,EcoPack Direct,Airport,,,0.07,0.19,65,53,7,In Stock,2026-11-06,
+CF-000177,Blueberry Muffin Mix case of 48,Bakery,SKU-BAK-2584,case of 48,Bakehouse Frozen,University Campus,,,2.53,6.09,84,53,5,In Stock,2026-12-11,gluten; eggs
+CF-000178,Chai Concentrate 500g,Tea,SKU-TEA-1637,500g,Spice Route Foods,University Campus,,,9.15,17.55,48,37,2,In Stock,2026-12-22,
+CF-000179,Reusable Tumbler 16oz each,Retail Merchandise,SKU-RET-7438,each,Brewware Goods,University Campus,,,8.9,26.96,95,13,7,In Stock,2026-12-07,
+CF-000180,Chai Concentrate 500g,Tea,SKU-TEA-2795,500g,Spice Route Foods,University Campus,,,9.05,18.82,0,57,5,Out of Stock,2026-11-15,
+CF-000181,Colombia Huila 5kg,Single Origin Beans,SKU-SIN-4728,5kg,Andes Coffee Traders,Westside,Medium,Colombia,14.52,45.7,204,55,1,In Stock,2026-10-15,
+CF-000182,Oat Milk (Barista) 1.89L,Dairy Alternatives,SKU-DAI-1310,1.89L,Green Field Dairy-Free,University Campus,,,2.25,6.05,36,7,5,In Stock,2026-12-03,may contain tree nuts
+CF-000183,Paper Cups 16oz sleeve of 50,Supplies,SKU-SUP-2020,sleeve of 50,PackRight Supply,Airport,,,0.14,0.27,158,37,2,In Stock,2026-09-07,
+CF-000184,Chamomile Tea Bags 500g,Tea,SKU-TEA-9950,500g,Tea Garden Partners,University Campus,,,6.45,13.56,153,16,3,In Stock,2026-11-14,
+CF-000185,Reusable Tumbler 16oz each,Retail Merchandise,SKU-RET-5735,each,Brewware Goods,Westside,,,10.82,22.14,101,24,2,In Stock,2026-09-20,
+CF-000186,Chamomile Tea Bags 500g,Tea,SKU-TEA-9899,500g,Tea Garden Partners,Westside,,,6.17,19.09,129,55,5,In Stock,2026-12-12,
+CF-000187,Croissant (Frozen) case of 24,Bakery,SKU-BAK-8247,case of 24,Bakehouse Frozen,Westside,,,1.07,2.2,0,50,3,Out of Stock,2026-08-31,gluten; eggs
+CF-000188,Half & Half 1gal,Dairy,SKU-DAI-4920,1gal,Valley Creamery,Downtown,,,1.77,3.6,76,40,2,In Stock,2026-12-14,milk
+CF-000189,Vanilla Syrup 750ml,Syrups & Sauces,SKU-SYR-3587,750ml,Flavor House,Westside,,,5.94,13.43,86,50,5,In Stock,2026-12-27,
+CF-000190,Reusable Tumbler 16oz each,Retail Merchandise,SKU-RET-4804,each,Brewware Goods,Downtown,,,10.35,21.32,46,23,7,In Stock,2026-10-05,
+CF-000191,Almond Milk (Unsweetened) 1.89L,Dairy Alternatives,SKU-DAI-9116,1.89L,Green Field Dairy-Free,University Campus,,,2.41,4.53,109,7,2,In Stock,2026-09-18,tree nuts
+CF-000192,Guatemala Antigua 250g,Single Origin Beans,SKU-SIN-9092,250g,Antigua Estates Ltd.,Westside,Medium-Dark,Guatemala,14.72,37.75,166,26,2,In Stock,2026-10-21,
+CF-000193,Brown Sugar Syrup 750ml,Syrups & Sauces,SKU-SYR-4050,750ml,Flavor House,University Campus,,,6.5,13.84,117,51,1,In Stock,2026-09-27,
+CF-000194,Green Tea Matcha Powder 100g,Tea,SKU-TEA-2421,100g,Kyoto Leaf Co.,Downtown,,,26.43,78.49,162,30,5,In Stock,2026-11-16,
+CF-000195,Almond Milk (Unsweetened) 946ml,Dairy Alternatives,SKU-DAI-5374,946ml,Green Field Dairy-Free,University Campus,,,2.19,6.78,66,5,3,In Stock,2026-10-31,tree nuts
+CF-000196,Ethiopia Yirgacheffe 1kg,Single Origin Beans,SKU-SIN-3616,1kg,Highland Roasters Co.,University Campus,Light,Ethiopia,19.67,53.27,128,8,5,In Stock,2026-11-18,
+CF-000197,Espresso Forte 5kg,Espresso Beans,SKU-ESP-7121,5kg,Metro Bean Supply,Westside,Dark,Blend,12.2,23.83,130,13,5,In Stock,2026-09-23,
+CF-000198,Half & Half 1gal,Dairy,SKU-DAI-6927,1gal,Valley Creamery,Downtown,,,1.71,4.37,29,55,1,Low Stock,2026-10-21,milk
+CF-000199,Kenya AA 5kg,Single Origin Beans,SKU-SIN-9525,5kg,Rift Valley Imports,Downtown,Light,Kenya,23.64,45.47,21,39,5,Low Stock,2026-09-09,
+CF-000200,Half & Half half-gal,Dairy,SKU-DAI-9409,half-gal,Valley Creamery,Westside,,,1.48,3.58,0,56,5,Out of Stock,2026-12-11,milk

@@ -7,7 +7,7 @@ on:
       csv_path:
         description: "Path to the CSV file in the repo (term,definition columns)"
         required: true
-        default: "seed-data/aws-terms.csv"
+        default: "seed-data/coffee-inventory.csv"
       project_name:
         description: "Project name prefix of the table"
         required: true
@@ -15,7 +15,7 @@ on:
       table_base_name:
         description: "Table base name (account ID, environment and region are appended)"
         required: true
-        default: "cloud-definitions"
+        default: "coffee-inventory"
       environment:
         description: "The environment to deploy into"
         required: true

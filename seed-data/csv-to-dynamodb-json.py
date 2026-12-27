@@ -1,134 +1,186 @@
-name: Load items into DynamoDB
-description: Load items into DynamoDB table from a CSV file by {{ github.actor }}
+#!/usr/bin/env python3
+"""Load a coffee inventory CSV into a DynamoDB table with BatchWriteItem."""
 
-on:
-  workflow_dispatch:
-    inputs:
-      csv_path:
-        description: "Path to the CSV file in the repo (term,definition columns)"
-        required: true
-        default: "seed-data/coffee-inventory.csv"
-      project_name:
-        description: "Project name prefix of the table"
-        required: true
-        default: "proj-ztc"
-      table_base_name:
-        description: "Table base name (account ID, environment and region are appended)"
-        required: true
-        default: "coffee-inventory"
-      environment:
-        description: "The environment to deploy into"
-        required: true
-        type: environment
-      aws_region:
-        description: "AWS region of the table"
-        required: true
-        default: "us-east-1"
+import argparse
+import csv
+import json
+import sys
+import time
+from decimal import Decimal, InvalidOperation
 
-permissions:
-  id-token: write    # required to request the GitHub OIDC token
-  contents: read     # required to check out the repository
+import boto3
+from botocore.exceptions import BotoCoreError, ClientError
 
-jobs:
-  config:
-    name: Read environment variables
-    runs-on: ubuntu-26.04
-    environment: ${{ inputs.environment }}
-    outputs:
-      python_version: ${{ steps.read.outputs.python_version }}
-      role_to_assume: ${{ steps.role.outputs.role_to_assume }}
-      role_session_name: ${{ steps.role.outputs.role_session_name }}
-    steps:
-      - name: Read variables from environment
-        id: read
-        run: |
-          echo "python_version=${{ vars.PYTHON_VERSION }}" >> "$GITHUB_OUTPUT"
+BATCH_SIZE = 25  # BatchWriteItem accepts at most 25 put/delete requests
+MAX_RETRIES = 8  # attempts for unprocessed items per batch
+BASE_BACKOFF_SECONDS = 0.1
 
-      - name: Generate role details
-        id: role
-        env:
-          AWS_ACCOUNT_ID: ${{ vars.AWS_ACCOUNT_ID }}
-          AWS_OIDC_ROLE_NAME: ${{ vars.AWS_OIDC_ROLE_NAME }}
-          RUN_ID: ${{ github.run_id }}
-        run: |
-          ROLE_TO_ASSUME="arn:aws:iam::${AWS_ACCOUNT_ID}:role/${AWS_OIDC_ROLE_NAME}"
-          ROLE_SESSION_NAME="gha-load-dynamodb-${RUN_ID}"
-          echo "role_to_assume=${ROLE_TO_ASSUME}" >> "$GITHUB_OUTPUT"
-          echo "role_session_name=${ROLE_SESSION_NAME}" >> "$GITHUB_OUTPUT"
-          {
-            echo "## AWS role details"
-            echo ""
-            echo "| Name | Value |"
-            echo "| --- | --- |"
-            echo "| role-to-assume | \`${ROLE_TO_ASSUME}\` |"
-            echo "| role-session-name | \`${ROLE_SESSION_NAME}\` |"
-          } >> "$GITHUB_STEP_SUMMARY"
 
-  load:
-    name: Batch-write CSV to DynamoDB
-    needs: config
-    runs-on: ubuntu-26.04
-    environment: ${{ inputs.environment }}   # optional: gate with environment protection rules
-    steps:
-      - name: Configure AWS credentials via OIDC
-        uses: aws-actions/configure-aws-credentials@v6
-        with:
-          role-to-assume: ${{ needs.config.outputs.role_to_assume }}
-          role-session-name: ${{ needs.config.outputs.role_session_name }}
-          aws-region: ${{ inputs.aws_region }}
+REQUIRED_COLUMNS = (
+    "coffeeId",
+    "productName",
+    "category",
+    "sku",
+    "size",
+    "supplier",
+    "unitCost",
+    "unitPrice",
+    "quantityOnHand",
+    "reorderLevel",
+    "leadTimeDays",
+    "status",
+    "lastRestocked",
+    "storeLocation",
+    "allergens",
+    "roast",
+    "origin",
+)
+NUMBER_COLUMNS = {
+    "unitCost",
+    "unitPrice",
+    "quantityOnHand",
+    "reorderLevel",
+    "leadTimeDays",
+}
+LIST_COLUMNS = {"allergens"}  # semicolon-separated in the CSV, e.g. "Dairy;Nuts"
 
-      - name: Check out repository
-        uses: actions/checkout@v7.0.1
 
-      - name: Set up Python
-        uses: actions/setup-python@v7
-        with:
-          python-version: ${{ needs.config.outputs.python_version }}
-          cache: pip
+def to_attribute(column, value):
+    """Convert one CSV cell to a DynamoDB attribute value."""
+    if column in NUMBER_COLUMNS:
+        try:
+            number = Decimal(value)
+        except InvalidOperation as exc:
+            raise ValueError(f"{column} must be a number, got {value!r}") from exc
+        if not number.is_finite():
+            raise ValueError(f"{column} must be a finite number, got {value!r}")
+        return {"N": value}
+    if column in LIST_COLUMNS:
+        values = [part.strip() for part in value.split(";") if part.strip()]
+        return {"L": [{"S": part} for part in values]}
+    return {"S": value}
 
-      - name: Install dependencies
-        run: pip install boto3
 
-      - name: Generate DynamoDB table name
-        id: table
-        env:
-          PROJECT_NAME: ${{ inputs.project_name }}
-          TABLE_BASE_NAME: ${{ inputs.table_base_name }}
-          ENVIRONMENT: ${{ inputs.environment }}
-          AWS_REGION: ${{ inputs.aws_region }}
-        run: |
-          ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
-          TABLE_NAME="${PROJECT_NAME}-${TABLE_BASE_NAME}-${ACCOUNT_ID}-${ENVIRONMENT}-${AWS_REGION}"
-          TABLE_JSON=$(jq -cn --arg table_name "${TABLE_NAME}" --arg environment "${ENVIRONMENT}" \
-            '{table_name: $table_name, environment: $environment}')
-          echo "table_name=${TABLE_NAME}" >> "$GITHUB_OUTPUT"
-          echo "table_json=${TABLE_JSON}" >> "$GITHUB_OUTPUT"
-          echo "Target table: ${TABLE_NAME}"
-          echo "Table JSON: ${TABLE_JSON}"
-          {
-            echo "## DynamoDB table"
-            echo ""
-            echo "| Name | Value |"
-            echo "| --- | --- |"
-            echo "| table-name | \`${TABLE_NAME}\` |"
-          } >> "$GITHUB_STEP_SUMMARY"
+def read_items(csv_path):
+    """Read the CSV and return a list of PutRequest dicts."""
+    items = []
+    with open(csv_path, newline="", encoding="utf-8") as f:
+        reader = csv.DictReader(f)
+        missing = set(REQUIRED_COLUMNS) - set(reader.fieldnames or [])
+        if missing:
+            raise ValueError(f"CSV is missing column(s): {', '.join(sorted(missing))}")
+        for line_no, row in enumerate(reader, start=2):
+            values = {
+                column: (row[column] or "").strip() for column in REQUIRED_COLUMNS
+            }
+            if not values["coffeeId"]:
+                raise ValueError(f"Line {line_no}: empty coffeeId")
+            try:
+                item = {
+                    column: to_attribute(column, values[column])
+                    for column in REQUIRED_COLUMNS
+                }
+            except ValueError as exc:
+                raise ValueError(f"Line {line_no}: {exc}") from exc
+            items.append({"PutRequest": {"Item": item}})
+    return items
 
-      - name: Run CSV to DynamoDB loader
-        env:
-          CSV_PATH: ${{ inputs.csv_path }}
-          TABLE_NAME: ${{ steps.table.outputs.table_name }}
-          AWS_REGION: ${{ inputs.aws_region }}
-        run: >
-          python3 seed-data/csv-to-dynamodb-json.py
-          "${CSV_PATH}"
-          "${TABLE_NAME}"
-          --region "${AWS_REGION}"
-          --json items.json
 
-      - name: Upload generated JSON
-        if: always()
-        uses: actions/upload-artifact@v7.0.2
-        with:
-          name: dynamodb-items
-          path: items.json
-          if-no-files-found: ignore
+def chunked(seq, size):
+    """Yield successive slices of seq, each at most size items long.
+
+    The last slice may be shorter than size. Example: chunked([1, 2, 3], 2)
+    yields [1, 2] and then [3].
+    """
+    for i in range(0, len(seq), size):
+        yield seq[i : i + size]
+
+
+def batch_write_all(client, table_name, requests):
+    """Write every request to the table, retrying unprocessed items."""
+    written = 0
+    for batch in chunked(requests, BATCH_SIZE):
+        pending = {table_name: batch}
+        attempt = 0
+        while pending:
+            response = client.batch_write_item(RequestItems=pending)
+            unprocessed = response.get("UnprocessedItems", {})
+            written += sum(len(v) for v in pending.values()) - sum(
+                len(v) for v in unprocessed.values()
+            )
+            if not unprocessed:
+                break
+            attempt += 1
+            if attempt > MAX_RETRIES:
+                raise RuntimeError(
+                    f"{sum(len(v) for v in unprocessed.values())} item(s) still "
+                    f"unprocessed after {MAX_RETRIES} retries"
+                )
+            time.sleep(BASE_BACKOFF_SECONDS * (2**attempt))
+            pending = unprocessed
+    return written
+
+
+def main():
+    """Load a coffee inventory CSV into a DynamoDB table with BatchWriteItem.
+
+    Usage:
+        python3 csv_to_dynamo_json.py input.csv TABLE_NAME [--region REGION]
+                                      [--endpoint-url URL] [--json OUTPUT.json]
+
+    Each CSV row becomes a PutRequest keyed by coffeeId, e.g.:
+        {"PutRequest": {"Item": {"coffeeId": {"S": "CF-000001"},
+                                 "unitCost": {"N": "13.35"},
+                                 "allergens": {"L": []}, ...}}}
+    Attribute names are lowerCamelCase. allergens is a semicolon-separated list in the CSV.
+
+    Items are written in batches of 25 (the BatchWriteItem limit). Any items
+    DynamoDB returns as UnprocessedItems are retried with exponential backoff.
+
+    Credentials come from the standard boto3 chain (env vars, ~/.aws, IAM role).
+    """
+    parser = argparse.ArgumentParser(
+        description=main.__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
+    parser.add_argument(
+        "csv_path", help="CSV file with one column per inventory attribute"
+    )
+    parser.add_argument("table_name", help="Target DynamoDB table name")
+    parser.add_argument("--region", help="AWS region (defaults to the boto3 config)")
+    parser.add_argument(
+        "--endpoint-url", help="Custom endpoint, e.g. http://localhost:8000"
+    )
+    parser.add_argument(
+        "--json",
+        dest="json_path",
+        help="Also save the PutRequest array to this JSON file",
+    )
+    args = parser.parse_args()
+
+    try:
+        requests = read_items(args.csv_path)
+    except (OSError, ValueError) as exc:
+        print(f"Error reading CSV: {exc}", file=sys.stderr)
+        return 1
+
+    if args.json_path:
+        with open(args.json_path, "w", encoding="utf-8") as f:
+            json.dump(requests, f, indent=2, ensure_ascii=False)
+            f.write("\n")
+        print(f"Saved {len(requests)} items to {args.json_path}")
+
+    client = boto3.client(
+        "dynamodb", region_name=args.region, endpoint_url=args.endpoint_url
+    )
+    try:
+        written = batch_write_all(client, args.table_name, requests)
+    except (BotoCoreError, ClientError, RuntimeError) as exc:
+        print(f"Error writing to DynamoDB: {exc}", file=sys.stderr)
+        return 1
+
+    print(f"Wrote {written} item(s) to table '{args.table_name}'")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
